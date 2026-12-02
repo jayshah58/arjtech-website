@@ -1,8 +1,8 @@
 ---
 layout: role
 title: Security Service Delivery Lead
+published: false
 status: Anticipated Opportunity
-published: true
 order: 1
 employment: Full-Time, 12-Month Fixed-Term Employee
 location: Remote - Canada
