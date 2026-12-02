@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }} | ARJTECH</title>
+<meta name="description" content="{{ page.summary | default: 'ARJTECH INC. - security, network and cloud architecture. Serving the Calgary Metropolitan Area and clients across Canada.' }}">
+<link rel="icon" href="{{ site.logo }}">
+<style>
+:root{--navy:#0B3C5D;--ink:#1A1A1A;--muted:#5b6b78;--soft:#f3f6f9;--accent:#1FA3C9;--line:#dde4ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;font-size:22px;letter-spacing:.04em}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff !important;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--navy)}
+nav .btn{padding:9px 16px}
+.hero{background:linear-gradient(135deg,#072a42,var(--navy) 60%,#135a85);color:#fff;padding:70px 0 60px}
+.hero h1{font-size:40px;line-height:1.15;margin:0 0 14px}
+.hero p{font-size:18px;max-width:760px;opacity:.9;margin:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;color:var(--accent);margin:0 0 8px}
+section{padding:56px 0}
+h2{font-size:28px;color:var(--navy);margin:32px 0 12px}
+.lead{font-size:18px;max-width:860px}
+.soft{background:var(--soft)}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:24px}
+.job{background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:24px}
+.job h3{color:var(--navy);margin:4px 0 12px;font-size:20px}
+.job dl,.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 18px;font-size:15px}
+.job dt,.facts dt{font-weight:700;color:var(--muted)}
+.job dd,.facts dd{margin:0}
+.facts{background:var(--soft);border-radius:10px;padding:20px 24px;margin-top:24px}
+.role-body ul{padding-left:20px}
+.role-body li{margin-bottom:6px}
+.apply{margin-top:40px;background:var(--navy);color:#fff;border-radius:10px;padding:28px}
+.apply h2{color:#fff;margin-top:0}
+.note{font-size:14px;color:var(--muted)}
+footer{background:#061f31;color:#b9c7d2;font-size:14px;padding:36px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:#b9c7d2}
+@media (max-width:800px){nav .hide{display:none}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="{{ '/' | relative_url }}"><img src="{{ site.logo }}" width="40" height="40" alt="ARJTECH logo">ARJTECH</a>
+<nav><a class="hide" href="{{ '/#services' | relative_url }}">Services</a><a class="hide" href="{{ '/#about' | relative_url }}">About</a><a class="hide" href="{{ '/#partners' | relative_url }}">Partners</a><a class="hide" href="{{ '/careers/' | relative_url }}">Careers</a><a class="btn" href="{{ '/#contact' | relative_url }}">Contact</a></nav>
+</div></header>
+{{ content }}
+<footer><div class="wrap">
+<div>&copy; 2026 ARJTECH INC. &middot; A federally incorporated Canadian company &middot; Serving the Calgary Metropolitan Area and clients across Canada</div>
+<div><a href="https://www.linkedin.com/company/arjtech/">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>
