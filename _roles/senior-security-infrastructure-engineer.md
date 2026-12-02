@@ -1,15 +1,16 @@
 ---
 layout: role
 title: Senior Security & Infrastructure Engineer
+published: false
 status: Anticipated Opportunity
-published: true
 order: 2
 employment: Full-Time, 12-Month Fixed-Term Employee
 location: Remote - Canada
 preference: Alberta-based candidates preferred
 travel: Occasional client-site travel may be required
 compensation: CAD $100,000-$125,000 annually
-summary: Implement, integrate and operate enterprise cybersecurity solutions across Microsoft security, infrastructure and networking.
+summary: Implement, integrate and operate enterprise cybersecurity solutions
+  across Microsoft security, infrastructure and networking.
 ---
 ## The Opportunity
 
