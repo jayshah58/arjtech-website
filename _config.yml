@@ -1,5 +1,5 @@
 title: ARJTECH
-baseurl: "/arjtech-website"
+baseurl: ""
 url: "https://www.arjtech.ca"
 markdown: kramdown
 collections: {roles: {output: true, permalink: "/careers/:name/"}}
