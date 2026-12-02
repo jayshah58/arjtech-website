@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<div class="hero"><div class="wrap">
+<p class="eyebrow">{{ page.status }}</p>
+<h1>{{ page.title }}</h1>
+<p>{{ page.summary }}</p>
+</div></div>
+<section><div class="wrap">
+<p><a href="{{ '/careers/' | relative_url }}">&larr; All careers</a></p>
+<dl class="facts">
+<dt>Employment</dt><dd>{{ page.employment }}</dd>
+<dt>Location</dt><dd>{{ page.location }}</dd>
+<dt>Preference</dt><dd>{{ page.preference }}</dd>
+<dt>Travel</dt><dd>{{ page.travel }}</dd>
+<dt>Compensation</dt><dd>{{ page.compensation }}</dd>
+</dl>
+<div class="role-body">{{ content }}</div>
+<div class="apply">
+<h2>Interested?</h2>
+<p>Submit your candidate information and resume through the ARJTECH careers application process.</p>
+<a class="btn" href="{{ '/applications/' | relative_url }}?role={{ page.title | url_encode }}">Apply for this Position</a>
+</div>
+<h2>Applicant Privacy Notice</h2>
+<p class="note">Please do not include sensitive personal information in your resume or supporting documents that is not required for evaluating your application. By submitting an application, you acknowledge that ARJTECH INC. will collect and use the personal information you provide for recruitment and employment-related purposes, including evaluating your qualifications, communicating with you regarding your application, and maintaining appropriate recruitment records.</p>
+</div></section>
