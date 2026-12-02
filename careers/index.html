@@ -1,0 +1,33 @@
+---
+layout: default
+title: Careers
+---
+<div class="hero"><div class="wrap">
+<p class="eyebrow">ARJTECH Careers</p>
+<h1>Build What's Next With Us</h1>
+<p>ARJTECH INC. is a growing Canadian technology consulting and managed services company focused on cybersecurity, cloud, networking and enterprise infrastructure solutions.</p>
+</div></div>
+<section><div class="wrap">
+<h2>Careers at ARJTECH</h2>
+<p class="lead">We are building a lean, high-performing team of professionals who value technical excellence, accountability, practical problem-solving and strong client relationships.</p>
+<p class="lead">As an early-stage company, ARJTECH offers an opportunity to work directly with senior leadership, contribute to enterprise technology initiatives and help shape the standards, processes and services we build as the company grows.</p>
+<h2>Working at ARJTECH</h2>
+<p>Candidates joining ARJTECH should be comfortable working in an entrepreneurial environment where responsibilities may extend beyond narrowly defined roles and priorities may evolve as client and business requirements change.</p>
+<p>In return, team members can expect meaningful technical ownership, direct involvement in client outcomes, access to senior leadership and opportunities for broader responsibility as ARJTECH grows.</p>
+<p><strong>Remote-first:</strong> Current opportunities are designed primarily for professionals located in Canada, with Alberta-based candidates preferred where appropriate. Occasional travel to client locations may be required depending on engagement needs.</p>
+</div></section>
+<section class="soft"><div class="wrap">
+<h2>Opportunities</h2>
+{% assign roles = site.roles | sort: "order" %}
+{% if roles.size == 0 %}<p>There are no open roles right now. You are welcome to <a href="{{ '/applications/' | relative_url }}">submit a general application</a>.</p>{% endif %}
+<div class="jobs">
+{% for r in roles %}
+<div class="job">
+<p class="eyebrow">{{ r.status }}</p>
+<h3>{{ r.title }}</h3>
+<dl><dt>Term</dt><dd>{{ r.employment }}</dd><dt>Location</dt><dd>{{ r.location }}</dd><dt>Preference</dt><dd>{{ r.preference }}</dd><dt>Compensation</dt><dd>{{ r.compensation }}</dd></dl>
+<a class="btn" href="{{ r.url | relative_url }}">View Role</a>
+</div>
+{% endfor %}
+</div>
+</div></section>
