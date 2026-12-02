@@ -1,0 +1,48 @@
+---
+layout: default
+title: Applications
+---
+<style>
+.form{max-width:860px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.form label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.form label b{color:#d33}
+.form input,.form select,.form textarea{width:100%;padding:11px 12px;border:1px solid #c9d3dc;border-radius:6px;font:inherit;font-size:15px;background:#fff}
+.form textarea{min-height:110px}
+.form .file{margin-top:18px;border:1px dashed #c9d3dc;border-radius:8px;padding:16px;background:var(--soft)}
+.form .agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px}
+.form .agree input{width:auto;margin-top:5px}
+.form button{width:100%;margin-top:22px}
+.msg{margin-top:16px;padding:12px;border-radius:6px;display:none}
+.hp{position:absolute;left:-9999px}
+@media (max-width:800px){.form .row,.form .row3{grid-template-columns:1fr}.form{padding:20px}}
+</style>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">ARJTECH Careers</p>
+<h1>Application Form</h1>
+<p>Submit your details and resume below. ARJTECH is always looking for senior talent to join our architecture and operations teams.</p>
+</div></div>
+<section class="soft"><div class="wrap">
+<form id="af" class="form">
+<input type="hidden" name="formType" value="application">
+<input class="hp" name="website" tabindex="-1" autocomplete="off">
+<div class="row"><div><label>First Name <b>*</b></label><input name="firstName" required></div><div><label>Last Name <b>*</b></label><input name="lastName" required></div></div>
+<div class="row"><div><label>Email Address <b>*</b></label><input type="email" name="email" required></div><div><label>Phone Number <b>*</b></label><input type="tel" name="phone" required></div></div>
+<div class="row3"><div><label>City <b>*</b></label><input name="city" required></div><div><label>Province <b>*</b></label><input name="province" required></div><div><label>Country <b>*</b></label><input name="country" value="Canada" required></div></div>
+<div class="row"><div><label>Position Applied For <b>*</b></label><select name="position" id="position" required><option value="">-- Select a Position --</option>{% assign roles = site.roles | sort: "order" %}{% for r in roles %}<option>{{ r.title }}</option>{% endfor %}<option>General Application</option></select></div>
+<div><label>Work Authorization in Canada <b>*</b></label><select name="workAuth" required><option value="">-- Select Status --</option><option>Canadian Citizen</option><option>Permanent Resident</option><option>Open Work Permit</option><option>Employer-Specific Work Permit</option><option>Require Sponsorship</option></select></div></div>
+<label>Availability / Potential Start Date <b>*</b></label><input name="availability" placeholder="e.g., Immediately, 2 weeks notice, Specific Date" required>
+<div class="row"><div><label>LinkedIn Profile (Optional)</label><input type="url" name="linkedin" placeholder="https://linkedin.com/in/..."></div><div><label>Personal Website / Portfolio (Optional)</label><input type="url" name="portfolio" placeholder="https://..."></div></div>
+<div class="file"><label style="margin-top:0">Resume Upload <b>*</b> (PDF or Word, max 5MB)</label><input type="file" id="resume" accept=".pdf,.doc,.docx" required></div>
+<label>Cover Letter (Optional)</label><textarea name="coverLetter" placeholder="Paste your cover letter here..."></textarea>
+<label>Additional Comments (Optional)</label><textarea name="comments" placeholder="Any other details you'd like to share?"></textarea>
+<label class="agree"><input type="checkbox" name="consent" value="Yes" required><span>I acknowledge the Applicant Privacy Notice and agree that ARJTECH INC. may use my information for recruitment purposes. <b>*</b></span></label>
+<button class="btn" type="submit">Submit Application</button>
+<div id="afmsg" class="msg"></div>
+</form>
+<p class="note" style="max-width:860px;margin:20px auto 0">Applicant Privacy Notice: By submitting an application, you acknowledge that ARJTECH INC. will collect and use the personal information you provide for recruitment and employment-related purposes, including evaluating your qualifications, communicating with you regarding your application, and maintaining appropriate recruitment records.</p>
+</div></section>
+<script>
+(function(){var q=new URLSearchParams(location.search).get('role'),s=document.getElementById('position');if(q){for(var i=0;i<s.options.length;i++){if(s.options[i].text===q){s.selectedIndex=i;}}}var f=document.getElementById('af'),m=document.getElementById('afmsg');function show(ok,t){m.style.display='block';m.style.background=ok?'#e6f6ec':'#fde8e8';m.style.color=ok?'#185c37':'#8a1c1c';m.textContent=t;}f.addEventListener('submit',function(e){e.preventDefault();var file=document.getElementById('resume').files[0],b=f.querySelector('button');if(!file){show(false,'Please attach your resume.');return;}if(file.size>5*1024*1024){show(false,'Your resume is larger than 5MB. Please attach a smaller file.');return;}b.disabled=true;b.textContent='Submitting...';var r=new FileReader();r.onload=function(){var d=new URLSearchParams(new FormData(f));d.append('resumeName',file.name);d.append('resumeType',file.type||'application/octet-stream');d.append('resumeData',String(r.result).split(',')[1]);fetch('https://script.google.com/macros/s/AKfycbwBMD8AtESffbgUMrqhIqFEdJMdtktxxcWgQFaGV1mF0GHRdTPgXiqUiQ8T-RjDgSrP/exec',{method:'POST',mode:'no-cors',body:d}).then(function(){f.reset();show(true,'Thank you! Your application has been received. We will be in touch if your background matches our needs.');}).catch(function(){show(false,'Sorry, something went wrong. Please try again.');}).finally(function(){b.disabled=false;b.textContent='Submit Application';});};r.readAsDataURL(file);});})();
+</script>
