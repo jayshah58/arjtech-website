@@ -1,7 +1,7 @@
 ---
 layout: role
 title: Senior Security & Infrastructure Engineer
-published: false
+published: true
 status: Anticipated Opportunity
 order: 2
 employment: Full-Time, 12-Month Fixed-Term Employee
