@@ -17,7 +17,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav{display:flex;gap:26px;align-items:center}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 nav a:hover{color:var(--accent)}
-.btn{display:inline-block;background:var(--accent);color:#fff !important;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
 .btn:hover{background:var(--navy)}
 nav .btn{padding:9px 16px}
 .hero{background:linear-gradient(135deg,#072a42,var(--navy) 60%,#135a85);color:#fff;padding:70px 0 60px}
@@ -74,18 +74,32 @@ th{background:var(--navy);color:#fff}
 footer{background:#061f31;color:#b9c7d2;font-size:14px;padding:36px 0}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 footer a{color:#b9c7d2}
-@media (max-width:800px){nav .hide{display:none}.hero h1{font-size:30px}.grid2{grid-template-columns:1fr}.pkg{flex-direction:column;align-items:flex-start}}
+.workspace-bridge{background:linear-gradient(135deg,#072a42,var(--navy) 62%,#135a85);color:#fff}
+.workspace-bridge__inner{display:grid;grid-template-columns:1.2fr .8fr;gap:52px;align-items:center}
+.workspace-bridge .eyebrow{color:var(--accent)}
+.workspace-bridge h2{color:#fff;margin:0 0 14px;font-size:34px}
+.workspace-bridge p{color:#dce8f0}
+.workspace-bridge__lead{font-size:18px;margin-top:0}
+.workspace-bridge__tagline{font-weight:700;color:#fff!important;margin:20px 0}
+.workspace-bridge__audience{font-size:13px;margin:12px 0 0;color:#b9cddd!important}
+.workspace-bridge__services{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:10px;padding:4px 24px}
+.workspace-bridge__services>div{padding:17px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.workspace-bridge__services>div:last-child{border-bottom:0}
+.workspace-bridge__services b,.workspace-bridge__services span{display:block}
+.workspace-bridge__services b{color:#fff;margin-bottom:2px}
+.workspace-bridge__services span{font-size:14px;color:#b9cddd}
+@media (max-width:800px){nav .hide{display:none}.hero h1{font-size:30px}.grid2{grid-template-columns:1fr}.pkg{flex-direction:column;align-items:flex-start}.workspace-bridge__inner{grid-template-columns:1fr;gap:30px}.workspace-bridge h2{font-size:29px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ site.logo }}" width="40" height="40" alt="ARJTECH logo">ARJTECH</a>
-<nav><a class="hide" href="{{ '/services/' | relative_url }}">Services</a><a class="hide" href="{{ '/about/' | relative_url }}">About</a><a class="hide" href="{{ '/about/#partners' | relative_url }}">Partners</a><a class="hide" href="{{ '/careers/' | relative_url }}">Careers</a><a class="btn" href="{{ '/contact/' | relative_url }}">Contact</a></nav>
+<nav><a class="hide" href="{{ '/services/' | relative_url }}">Services</a><a class="hide" href="{{ '/about/' | relative_url }}">About</a><a class="hide" href="{{ '/about/#partners' | relative_url }}">Partners</a><a class="hide" href="https://workspace.arjtech.ca/">Workspace</a><a class="hide" href="{{ '/careers/' | relative_url }}">Careers</a><a class="btn" href="{{ '/contact/' | relative_url }}">Contact</a></nav>
 </div></header>
 {{ content }}
 <footer><div class="wrap">
 <div>&copy; 2026 ARJTECH INC. &middot; A federally incorporated Canadian company &middot; Serving the Calgary Metropolitan Area and clients across Canada</div>
-<div><a href="{{ '/privacy/' | relative_url }}">Privacy</a> &middot; <a href="{{ '/contact/' | relative_url }}">Contact</a> &middot; <a href="https://www.linkedin.com/company/arjtech/">LinkedIn</a></div>
+<div><a href="https://workspace.arjtech.ca/">Workspace Solutions</a> &middot; <a href="{{ '/privacy/' | relative_url }}">Privacy</a> &middot; <a href="{{ '/contact/' | relative_url }}">Contact</a> &middot; <a href="https://www.linkedin.com/company/arjtech/">LinkedIn</a></div>
 </div></footer>
 </body>
 </html>
