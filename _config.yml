@@ -1,6 +1,6 @@
 title: ARJTECH
-baseurl: ""
-url: "https://www.arjtech.ca"
+baseurl: "/arjtech-website"
+url: "https://jayshah58.github.io"
 markdown: kramdown
 collections: {roles: {output: true, permalink: "/careers/:name/"}}
 exclude: [README.md]
